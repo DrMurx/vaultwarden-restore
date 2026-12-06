@@ -19,7 +19,7 @@ docker run --rm -it -p 127.0.0.1:8443:8443 nixos/nix:<tag> \
 2. Enter the master password, once. It decrypts the code and logs `bw` in to the copy.
 3. Pick a snapshot (the newest by default). The tool restores it, checks the database, removes two-factor login from the copy and starts Vaultwarden.
 4. Pick the account to log in with, if the vault has several. The follow-up restores named in the code then run, one after the other, each asking for its snapshot. Ctrl-C ends a slow one and moves on; the vault keeps running.
-5. Open `https://localhost:8443` (or the `--port`) in a **private browser window**, compare the certificate's SHA-256 fingerprint with the one printed, accept it, and log in with the master password alone.
+5. Open `https://localhost:8443` (or the `--port`) in a **private browser window**, compare the certificate's SHA-256 fingerprint with the one printed, accept it, and log in with the master password alone. A browser that showed `https://localhost:8443` before (an earlier run, another tool on that port) may serve its cached web vault, and the login then fails: open a new private window, or force a full reload (Ctrl-Shift-R, Cmd-Shift-R on a Mac).
 
 The tool ends in a shell inside the container with the tools on `PATH` and `bw` logged in to the copy. Once Vaultwarden runs, nothing stops it short of that shell: if `bw` can't log in, the follow-ups are skipped and the vault still runs. Leaving the shell stops Vaultwarden; `--rm` deletes the container and everything restored. Options: `vaultwarden-restore --help`.
 

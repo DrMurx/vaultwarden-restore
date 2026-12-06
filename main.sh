@@ -317,6 +317,8 @@ done
 
 step "done"
 echo "Vault: https://localhost:$port in a private browser window ($fingerprint)."
+# A web vault cached from an earlier run on this address breaks the login.
+echo "A browser that showed this address before: new private window, or a full reload (Ctrl/Cmd-Shift-R)."
 echo "Never point a Bitwarden app at it: switching an app's server logs it out of the real vault."
 for r in "${report[@]}"; do echo "  $r"; done
 if [ -n "$bw_ok" ]; then
