@@ -69,7 +69,7 @@ Every repository is read with `--no-lock`: read-only logins refuse the lock file
 
 ### Encryption
 
-An envelope code is encrypted with `age -p` (scrypt) and armored (`age -a`). The tool decrypts it with `age -d -j batchpass` and accepts age's default maximum work factor, 22. Memory and time grow with the factor: 18 (age's default) needs about 256 MiB, 22 about 4 GiB and a few seconds. Whoever holds a printed code can guess passphrases offline; the work factor is the cost of each guess, so choose it as high as the restore machine allows, at most 22.
+An envelope code is encrypted with `age -p` (scrypt) and armored (`age -a`). The tool decrypts it with `age -d -j batchpass` and accepts age's default maximum work factor, 22. Memory doubles with each step of the factor (about 1 KiB × 2^factor), and so does the time: 18 (age's default) needs about 256 MiB, 20 about 1 GiB, 21 about 2 GiB and a few seconds, 22 about 4 GiB. Whoever holds a printed code can guess passphrases offline; the work factor is the cost of each guess, so choose it as high as the restore machine allows. **21 is the highest that fits the 4 GiB minimum**: 22 fails in a container limited to 4 GiB. Too little memory shows as `batchpass plugin: failed to read line: EOF`, not as an out-of-memory error. To encrypt with a chosen factor: `age -e -j batchpass -a` with `AGE_PASSPHRASE_WORK_FACTOR=<factor>` and the passphrase on `AGE_PASSPHRASE_FD` (age-plugin-batchpass(1)).
 
 ### Examples (dummy values)
 
