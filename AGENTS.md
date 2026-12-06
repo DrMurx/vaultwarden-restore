@@ -23,6 +23,6 @@ A public, generic Nix flake: `nix run` in a throwaway `nixos/nix` container rest
 - `nix flake check` runs the parser and reference tests (`tests/parse-test.sh`, a stub `bw`, no network) and shellcheck on every system; run it before every commit. `nix fmt` formats the Nix files.
 - The package builds on Linux only (`x86_64-linux`, `aarch64-linux`); on a Mac, build and run it in a `nixos/nix` container.
 - A run against a real backup needs real credentials and is done by the owner, not by an agent. Running Docker, `nix run` of the tool or anything that listens on a port needs the owner's OK first, also against dummy repositories.
-- **Commits:** show the diff and commit after the owner's OK; push only when asked.
+- **Commits:** show the diff and commit after the owner's OK; push only when asked. Messages carry no links to sessions, tickets or systems the public can't open (a `Co-Authored-By` line is fine).
 - Comment why code looks the way it does (a tool's quirk, a security reason), next to the code; no comments that restate it.
 - Keep `README.md` short and usable from a printout: the start command, the steps, the cautions, the format.

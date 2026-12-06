@@ -119,3 +119,7 @@ Vaultwarden and restic read data of older versions, not of newer ones: the lock 
 ## Development
 
 `nix flake check` runs the parser and reference tests (`tests/parse-test.sh`, with a stub `bw`, no network) and shellcheck on every system; the package itself builds on Linux.
+
+## License
+
+MIT, see `LICENSE`.
