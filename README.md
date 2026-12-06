@@ -9,11 +9,11 @@ It is meant for the day the server, its admin's devices and the usual credential
 On a machine with Docker (Linux, or a Mac with Docker Desktop, Rancher Desktop or similar):
 
 ```sh
-docker run --rm -it -p 127.0.0.1:8443:8443 nixos/nix:<tag> \
-  nix --extra-experimental-features 'nix-command flakes' run github:<owner>/vaultwarden-restore/<rev>
+docker run --rm -it -p 127.0.0.1:8443:8443 nixos/nix:<image tag> \
+  nix --extra-experimental-features 'nix-command flakes' run github:DrMurx/vaultwarden-restore/<release>
 ```
 
-`<tag>` and `<rev>` are the image tag and the commit that were last tested with your codes; print them next to the codes. The machine needs at least 4 GiB of memory for Docker (see Restore code, Encryption). Another port: `--port <port>` after the flake reference, published the same (`-p 127.0.0.1:<port>:<port>`). Then:
+`<image tag>` is a version of the `nixos/nix` image (e.g. `2.36.0`) and `<release>` a release tag of this repository (e.g. `v1`): print the ones last tested with your codes next to them. A newer release reads every older restore code. The machine needs at least 4 GiB of memory for Docker (see Restore code, Encryption). Options of the tool go after `--` (otherwise `nix run` takes them): e.g. another port with `… run github:DrMurx/vaultwarden-restore/<release> -- --port <port>`, published the same (`-p 127.0.0.1:<port>:<port>`). Then:
 
 1. Paste the restore code: the armored text from `-----BEGIN AGE ENCRYPTED FILE-----` to `-----END AGE ENCRYPTED FILE-----` (from a QR scanner, or typed in). Nothing happens until the END line; spaces around the lines don't matter.
 2. Enter the master password, once. It decrypts the code and logs `bw` in to the copy.
